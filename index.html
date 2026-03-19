@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lost and Found System - Static Demo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Lost and Found System (Static HTML Demo)</h1>
+            <p><em>No server/DB needed. Data resets on refresh. Sample codes: ID1=wallet123, ID2=keys456</em></p>
+        </header>
+
+        <nav>
+            <button id="reportBtn">Report Lost Item</button>
+            <button id="viewBtn">View Lost Items</button>
+            <button id="claimBtn">Claim Item</button>
+        </nav>
+
+        <main>
+            <!-- Report Lost Item Form -->
+            <div id="reportSection" class="section hidden">
+                <h2>Report a Lost Item (Demo)</h2>
+                <p><em>Mocks success, adds to session list.</em></p>
+                <form id="reportForm">
+                    <label for="itemName">Item Name:</label>
+                    <input type="text" id="itemName" required>
+
+                    <label for="description">Description:</label>
+                    <textarea id="description" required></textarea>
+
+                    <label for="location">Last Seen Location:</label>
+                    <input type="text" id="location" required>
+
+                    <label for="dateLost">Date Lost:</label>
+                    <input type="date" id="dateLost" required>
+
+                    <label for="photo">Upload Photo:</label>
+                    <input type="file" id="photo" accept="image/*">
+                    <div id="photoPreview"></div>
+
+                    <label for="claimCode">Claim Verification Code (for you to claim later):</label>
+                    <input type="text" id="claimCode" placeholder="e.g., secret123" required>
+
+                    <button type="submit">Report Item</button>
+                </form>
+            </div>
+
+            <!-- View Lost Items -->
+            <div id="viewSection" class="section hidden">
+                <h2>Lost Items (Demo Data)</h2>
+                <div id="itemsList"></div>
+            </div>
+
+            <!-- Claim Item -->
+            <div id="claimSection" class="section hidden">
+                <h2>Claim an Item (Demo)</h2>
+                <p><em>Enter ID and code from view section.</em></p>
+                <input type="number" id="claimItemId" placeholder="Enter Item ID to claim">
+                <input type="text" id="claimCodeInput" placeholder="Enter Claim Code">
+                <button id="submitClaim">Submit Claim</button>
+                <div id="claimResult"></div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
